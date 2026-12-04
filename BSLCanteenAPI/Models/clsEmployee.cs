@@ -522,4 +522,23 @@ namespace BSLCanteenAPI.Models
         public string PrintDate { get; set; }
     }
 
+    public class clsEmployeeCouponResp
+    {
+        public Int64 CouponId { get; set; }
+        public string OrderTakenDate { get; set; }
+        public string CouponIssueDate { get; set; }
+        public Int32 EmpId { get; set; }
+        public string EmpName { get; set; }
+        public string EmpDepartment { get; set; }
+        public int CanteenId { get; set; }
+        public string CanteenName { get; set; }
+        public int ItemId { get; set; }
+        public string ItemName { get; set; }
+        public string CategoryIcon { get; set; }
+        public decimal Price { get; set; }
+        public string CouponType { get; set; }       
+        public Int64 TotalRows { get; set; }
+        public string vErrorMsg { get; set; }
+        public int vErrorCode { get; set; }
+    }
 }

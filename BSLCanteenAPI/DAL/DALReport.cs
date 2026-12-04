@@ -326,6 +326,89 @@ namespace BSLCanteenAPI.DAL
 
         #endregion End 23-Nov-2026 Visitor Report by Ankit
 
+        #region Start Fn_EmployeeCouponDetail by Ankit 04-DEC-2026
+
+        public List<clsEmployeeCouponResp> Fn_EmployeeCouponDetail(clsMonthlyReportReq objReq)
+        {
+            var objResp = new List<clsEmployeeCouponResp>();
+            var obj = new clsEmployeeCouponResp();
+            Logger.ErrorLog(JsonConvert.SerializeObject(objResp), "Request", "Fn_EmployeeCouponDetail");
+            try
+            {
+                if (Con.State == ConnectionState.Broken)
+                { Con.Close(); }
+                if (Con.State == ConnectionState.Closed)
+                { Con.Open(); }
+
+
+                SqlCommand cmd = new SqlCommand("USP_CanteenWise_Summery", Con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@CanteenId", objReq.CanteenId);
+                cmd.Parameters.AddWithValue("@EmpId", objReq.EmpId);
+                cmd.Parameters.AddWithValue("@CanteenName", objReq.CanteenName);
+                cmd.Parameters.AddWithValue("@EmpLocation", objReq.EmpLocation);
+                cmd.Parameters.AddWithValue("@OrdTakenDateFrom", objReq.FromDate);
+                cmd.Parameters.AddWithValue("@OrdTakenDateTO", objReq.ToDate);
+                cmd.Parameters.AddWithValue("@QueryType", objReq.QueryType);
+                cmd.Parameters.AddWithValue("@PageNumber", objReq.PageNumber);
+                cmd.Parameters.AddWithValue("@PageSize", objReq.PageSize);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataSet ds = new DataSet();
+                da.Fill(ds);
+
+                int i = 0;
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    while (ds.Tables[0].Rows.Count > i)
+                    {
+                        obj = new clsEmployeeCouponResp();
+                        obj.CouponId = Convert.ToInt64(ds.Tables[0].Rows[i]["CouponId"]);
+                        obj.CouponIssueDate = Convert.ToString(ds.Tables[0].Rows[i]["CouponIssueDate"]);
+                        obj.OrderTakenDate = Convert.ToString(ds.Tables[0].Rows[i]["OrderTakenDate"]);
+                        obj.EmpId = Convert.ToInt32(ds.Tables[0].Rows[i]["EmployeeId"]);
+                        obj.EmpName = Convert.ToString(ds.Tables[0].Rows[i]["EmpName"]);
+                        obj.EmpDepartment = Convert.ToString(ds.Tables[0].Rows[i]["Department"]);
+                        obj.CanteenId = Convert.ToInt32(ds.Tables[0].Rows[i]["CanteenId"]);
+                        obj.CanteenName = Convert.ToString(ds.Tables[0].Rows[i]["CanteenName"]);
+
+                        obj.ItemId = Convert.ToInt32(ds.Tables[0].Rows[i]["ItemId"]);
+                        obj.ItemName = Convert.ToString(ds.Tables[0].Rows[i]["ItemName"]);
+                        obj.CategoryIcon = Convert.ToString(ds.Tables[0].Rows[i]["CategoryIcon"]);
+                        obj.Price = Convert.ToDecimal(ds.Tables[0].Rows[i]["Price"]);
+                        obj.CouponType = Convert.ToString(ds.Tables[0].Rows[i]["CouponType"]);
+                        
+                        obj.TotalRows = Convert.ToInt64(ds.Tables[0].Rows[i]["TotalRows"]);
+
+                        obj.vErrorMsg = "Success";
+                        obj.vErrorCode = 200;
+                        objResp.Add(obj);
+                        i++;
+                    }
+                }
+                else
+                {
+                    obj.vErrorMsg = "No Record Found.";
+                    obj.vErrorCode = 400;
+                    objResp.Add(obj);
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.WriteLog("Function Name : Fn_EmployeeCouponDetail", " " + "Error Msg : " + exp.Message.ToString(), new StackTrace(exp, true));
+
+                obj.vErrorMsg = exp.Message.ToString();
+                obj.vErrorCode = 500;
+                objResp.Add(obj);
+            }
+            finally
+            {
+                Con.Close();
+            }
+            //Logger.ErrorLog(JsonConvert.SerializeObject(objResp), "Response", "Fn_EmployeeCouponDetail");
+            return objResp;
+        }
+
+        #endregion End Fn_EmployeeCouponDetail by Ankit 04-DEC-2026
 
     }
 }

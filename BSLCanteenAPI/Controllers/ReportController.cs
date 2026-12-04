@@ -54,5 +54,14 @@ namespace BSLCanteenAPI.Controllers
         }
 
         #endregion End 23-Nov-2026 Visitor Report by Ankit
+
+        [System.Web.Http.HttpPost]
+        [System.Web.Http.Route("api/Report/Fn_EmployeeCouponDetail")]
+        public List<clsEmployeeCouponResp> Fn_EmployeeCouponDetail(clsMonthlyReportReq objReq)
+        {
+            var objResp = new List<clsEmployeeCouponResp>();
+            objResp = _DALReport.Fn_EmployeeCouponDetail(objReq);
+            return objResp;
+        }
     }
 }
